@@ -479,6 +479,20 @@
   .footer-inner svg { height: 34px; width: auto; opacity: 0.9; }
   .footer-logo { display: inline-flex; flex-shrink: 0; text-decoration: none; }
 
+  .footer-legal {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .footer-legal a:hover { color: var(--amber); }
+
+  .form-note a { color: var(--amber); }
+
   /* ---------- Планшет ---------- */
   @media (min-width: 640px) {
     section { padding: 80px 0; }
@@ -765,7 +779,7 @@
         <textarea id="message" name="message" placeholder="Например: тонна однотипных вопросов в WhatsApp и записи в тетради"></textarea>
 
         <button class="btn btn-amber" type="submit">Заказать консультацию</button>
-        <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку заявки. Никакого спама, только ответ по делу.</p>
+        <p class="form-note">Нажимая кнопку, вы даёте <a href="privacy.html#consent">согласие на обработку персональных данных</a>. Никакого спама, только ответ по делу.</p>
       </form>
     </div>
   </section>
@@ -785,6 +799,11 @@
       <text x="78" y="46" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#18181B" fill-opacity="0.6">AI-сотрудники для бизнеса</text>
     </svg></a>
     <span>SloneStudio · ИИ-агенты в Telegram и автоматизация на n8n · 2026</span>
+  </div>
+  <div class="container footer-legal">
+    <p>Самозанятая Бабан Светлана Юрьевна · ИНН 781429074509 · Налог на профессиональный доход (НПД)</p>
+    <p>Связаться: <a href="https://t.me/svbaban" target="_blank" rel="noopener">Telegram @svbaban</a> · <a href="mailto:s192674318877@gmail.com">s192674318877@gmail.com</a></p>
+    <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="privacy.html#consent">Согласие на обработку персональных данных</a></p>
   </div>
 </footer>
 

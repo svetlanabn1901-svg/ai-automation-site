@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SloneStudio - Политика конфиденциальности</title>
+<meta name="description" content="Политика конфиденциальности и согласие на обработку персональных данных. Самозанятая Бабан Светлана Юрьевна, ИНН 781429074509.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --graphite: #0F172A;
+    --amber: #D97706;
+    --amber-dark: #B45309;
+    --bg: #FAFAF9;
+    --text-soft: rgba(15, 23, 42, 0.68);
+    --line: rgba(15, 23, 42, 0.1);
+    --white: #FFFFFF;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--graphite);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ---------- Шапка ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(250, 250, 249, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    gap: 12px;
+  }
+
+  .logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+  .logo svg { display: block; height: 40px; width: auto; }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 14px 28px;
+    min-height: 52px;
+    line-height: 1.4;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-amber { background: var(--amber); color: var(--white); }
+  .btn-amber:hover {
+    background: var(--amber-dark);
+    box-shadow: 0 6px 24px rgba(217, 119, 6, 0.45), 0 0 14px rgba(217, 119, 6, 0.35);
+  }
+  .btn-amber:active { transform: scale(0.98); }
+
+  .btn-header { padding: 10px 20px; min-height: 44px; font-size: 14px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-short { display: none; }
+
+  @media (max-width: 639px) {
+    .logo svg { height: 36px; }
+    .btn-header { font-size: 13px; padding: 10px 14px; min-height: 44px; margin-right: 12px; }
+    .btn-full { display: none; }
+    .btn-short { display: inline; }
+  }
+
+  /* ---------- Документ ---------- */
+  .doc-section { padding: 56px 0 72px; }
+
+  .doc { max-width: 760px; }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--amber);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  .doc h1 { font-size: 30px; margin-bottom: 10px; }
+  .doc .updated { font-size: 14px; color: var(--text-soft); margin-bottom: 32px; }
+  .doc h2 { font-size: 20px; margin: 32px 0 10px; scroll-margin-top: 90px; }
+  .doc p { font-size: 15px; color: var(--text-soft); margin-bottom: 10px; }
+  .doc ul { padding-left: 22px; margin: 8px 0 10px; }
+  .doc li { font-size: 15px; color: var(--text-soft); margin-bottom: 6px; }
+  .doc a { color: var(--amber); }
+
+  @media (min-width: 640px) {
+    .doc-section { padding: 72px 0 96px; }
+    .doc h1 { font-size: 36px; }
+  }
+
+  /* ---------- Футер ---------- */
+  footer {
+    background: #E5E7EB;
+    color: rgba(15, 23, 42, 0.6);
+    font-size: 14px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .footer-inner svg { height: 34px; width: auto; opacity: 0.9; }
+  .footer-logo { display: inline-flex; flex-shrink: 0; text-decoration: none; }
+
+  .footer-legal {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .footer-legal a:hover { color: var(--amber); }
+
+  @media (min-width: 900px) {
+    .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="SloneStudio - на главную"><svg viewBox="0 0 250 64" role="img" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#1E293B"/>
+      <g transform="translate(-6.3 1.9) scale(.085)">
+        <path fill="#F59E0B" d="M168 464C150 410 153 337 181 281C213 217 275 184 345 185C395 186 437 201 470 224C485 202 510 190 537 194C568 198 590 221 597 249C606 277 599 302 584 325C577 337 574 350 579 363C586 378 602 380 615 366C630 350 632 327 625 306C617 281 611 257 616 232C619 206 635 186 656 178C674 171 690 178 694 190C698 202 691 213 680 216C669 218 661 226 660 239C658 255 668 274 675 296C689 337 679 381 650 407C626 429 594 437 564 426C547 420 532 408 522 394L508 466C506 479 494 489 480 489H218C196 489 177 481 168 464Z"/>
+        <path fill="#1E293B" opacity="0.86" d="M434 222C388 212 345 245 339 297C332 353 367 397 421 411C455 384 475 343 474 299C473 262 459 235 434 222Z"/>
+        <circle cx="537" cy="266" r="7" fill="#1E293B"/>
+      </g>
+      <text x="78" y="29" font-family="Manrope, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.02em" fill="#18181B">SloneStudio</text>
+      <text x="78" y="46" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#18181B" fill-opacity="0.6">AI-сотрудники для бизнеса</text>
+    </svg></a>
+    <a class="btn btn-amber btn-header" href="index.html#form"><span class="btn-full">Заказать консультацию</span><span class="btn-short">Заказать</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="doc-section">
+    <div class="container">
+      <div class="doc">
+        <a class="back-link" href="index.html">← Назад на главную</a>
+        <h1>Политика конфиденциальности</h1>
+        <p class="updated">Дата публикации: 5 декабря 2026 г.</p>
+
+        <h2>Кто обрабатывает данные</h2>
+        <p>Оператор персональных данных - самозанятая Бабан Светлана Юрьевна, ИНН 781429074509, плательщик налога на профессиональный доход (НПД).</p>
+        <p>Связаться со мной можно в Telegram <a href="https://t.me/svbaban" target="_blank" rel="noopener">@svbaban</a> или по почте <a href="mailto:s192674318877@gmail.com">s192674318877@gmail.com</a>.</p>
+
+        <h2>Какие данные я собираю</h2>
+        <p>Только те, что вы сами указываете в форме заявки на сайте:</p>
+        <ul>
+          <li>имя;</li>
+          <li>контакт для связи (Telegram или телефон);</li>
+          <li>ниша вашего бизнеса;</li>
+          <li>текст сообщения, если вы его оставили.</li>
+        </ul>
+
+        <h2>Зачем нужны эти данные</h2>
+        <p>Единственная цель - связаться с вами и ответить на заявку: обсудить задачу и посчитать, сколько времени вернёт автоматизация. Никаких рассылок и спама.</p>
+
+        <h2>Кому передаются данные</h2>
+        <p>Никому. Данные не продаются и не передаются третьим лицам. Технически сайт размещён на хостинге Vercel, а шрифты подгружаются с Google Fonts - эти сервисы лишь отдают страницу в ваш браузер.</p>
+
+        <h2>Сколько хранятся данные</h2>
+        <p>Пока мы общаемся по вашей заявке. По вашей просьбе удалю данные в любой момент.</p>
+
+        <h2>Ваши права</h2>
+        <p>Вы можете в любой момент:</p>
+        <ul>
+          <li>уточнить, какие данные о вас есть;</li>
+          <li>попросить исправить или удалить их;</li>
+          <li>отозвать согласие на обработку.</li>
+        </ul>
+        <p>Для этого напишите мне в Telegram <a href="https://t.me/svbaban" target="_blank" rel="noopener">@svbaban</a> или на почту <a href="mailto:s192674318877@gmail.com">s192674318877@gmail.com</a>.</p>
+
+        <h2 id="consent">Согласие на обработку персональных данных</h2>
+        <p>Отправляя форму на сайте, вы даёте согласие самозанятой Бабан Светлане Юрьевне (ИНН 781429074509) на обработку указанных вами персональных данных: имени, контакта в Telegram или телефона, ниши бизнеса и текста сообщения.</p>
+        <p>Цель обработки - связаться с вами и ответить на заявку.</p>
+        <p>Согласие действует до момента его отзыва. Отозвать согласие можно в любой момент, написав в Telegram <a href="https://t.me/svbaban" target="_blank" rel="noopener">@svbaban</a> или на почту <a href="mailto:s192674318877@gmail.com">s192674318877@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="footer-logo" href="index.html" aria-label="SloneStudio - на главную"><svg viewBox="0 0 250 64" role="img" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#1E293B"/>
+      <g transform="translate(-6.3 1.9) scale(.085)">
+        <path fill="#F59E0B" d="M168 464C150 410 153 337 181 281C213 217 275 184 345 185C395 186 437 201 470 224C485 202 510 190 537 194C568 198 590 221 597 249C606 277 599 302 584 325C577 337 574 350 579 363C586 378 602 380 615 366C630 350 632 327 625 306C617 281 611 257 616 232C619 206 635 186 656 178C674 171 690 178 694 190C698 202 691 213 680 216C669 218 661 226 660 239C658 255 668 274 675 296C689 337 679 381 650 407C626 429 594 437 564 426C547 420 532 408 522 394L508 466C506 479 494 489 480 489H218C196 489 177 481 168 464Z"/>
+        <path fill="#1E293B" opacity="0.86" d="M434 222C388 212 345 245 339 297C332 353 367 397 421 411C455 384 475 343 474 299C473 262 459 235 434 222Z"/>
+        <circle cx="537" cy="266" r="7" fill="#1E293B"/>
+      </g>
+      <text x="78" y="29" font-family="Manrope, sans-serif" font-size="23" font-weight="800" letter-spacing="-0.02em" fill="#18181B">SloneStudio</text>
+      <text x="78" y="46" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#18181B" fill-opacity="0.6">AI-сотрудники для бизнеса</text>
+    </svg></a>
+    <span>SloneStudio · ИИ-агенты в Telegram и автоматизация на n8n · 2026</span>
+  </div>
+  <div class="container footer-legal">
+    <p>Самозанятая Бабан Светлана Юрьевна · ИНН 781429074509 · Налог на профессиональный доход (НПД)</p>
+    <p>Связаться: <a href="https://t.me/svbaban" target="_blank" rel="noopener">Telegram @svbaban</a> · <a href="mailto:s192674318877@gmail.com">s192674318877@gmail.com</a></p>
+    <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="privacy.html#consent">Согласие на обработку персональных данных</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
