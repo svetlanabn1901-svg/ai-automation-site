@@ -156,6 +156,24 @@
     margin-bottom: 32px;
   }
 
+  .hero-estimate {
+    padding: 1px 4px 2px;
+    border-bottom: 2px solid rgba(217, 119, 6, 0.45);
+    border-radius: 5px 5px 2px 2px;
+    background: rgba(217, 119, 6, 0.1);
+    color: var(--amber-dark);
+    font-weight: 600;
+    text-decoration: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .hero-estimate:hover {
+    background: rgba(217, 119, 6, 0.18);
+    border-bottom-color: var(--amber);
+    color: #92400E;
+  }
+
   .hero-points {
     list-style: none;
     display: flex;
@@ -893,7 +911,7 @@
       <div class="hero-text">
         <span class="hero-tag">SloneStudio · ИИ-агенты в Telegram + автоматизация на n8n</span>
         <h1>Автоматизация контента и заявок для вашего бизнеса 24/7</h1>
-        <p>Настраиваем систему «Контент-конвейер» (регулярные посты и короткие видео из ваших фото работ без съёмок) и умного онлайн-консультанта в Telegram, который отвечает на вопросы и принимает заявки, пока вы на объекте. Предварительная смета рассчитывается прямо на сайте.</p>
+        <p>Настраиваем систему «Контент-конвейер» (регулярные посты и короткие видео из ваших фото работ без съёмок) и умного онлайн-консультанта в Telegram, который отвечает на вопросы и принимает заявки, пока вы на объекте. <a class="hero-estimate" href="#calculator">Предварительная смета рассчитывается прямо на сайте</a>.</p>
         <a class="btn btn-amber" href="#form">Заказать консультацию</a>
         <ul class="hero-points">
           <li>Ответ клиенту за 5 секунд</li>
