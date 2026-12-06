@@ -461,6 +461,353 @@
     text-align: center;
   }
 
+  /* ---------- Интерактивные примеры ---------- */
+  .solutions-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .solution-copy .section-sub { margin-bottom: 24px; }
+
+  .solution-points {
+    display: grid;
+    gap: 0;
+    margin-bottom: 26px;
+  }
+
+  .solution-point {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .solution-point:last-child { border-bottom: 1px solid var(--line); }
+  .solution-point strong { display: block; margin-bottom: 4px; font-size: 16px; }
+  .solution-point p { color: var(--text-soft); font-size: 14px; }
+
+  .album-shell {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+  }
+
+  .album-book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.82;
+    perspective: 1400px;
+    border-radius: 6px 14px 14px 6px;
+    outline-offset: 5px;
+  }
+
+  .album-page {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transition: transform 0.48s cubic-bezier(0.33, 0.9, 0.35, 1);
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .album-page:nth-child(1) { z-index: 4; }
+  .album-page:nth-child(2) { z-index: 3; }
+  .album-page:nth-child(3) { z-index: 2; }
+  .album-page:nth-child(4) { z-index: 1; }
+  .album-page.dragging { transition: none; cursor: grabbing; }
+  .album-page.is-flipped { transform: rotateY(-180deg); }
+
+  .album-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 22px 18px 42px 28px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 6px 14px 14px 6px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(15, 23, 42, 0.025) 27px 28px),
+      linear-gradient(105deg, #FFFEFA 0%, #F4F0E8 100%);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  }
+
+  .album-face::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 1px;
+    background: rgba(217, 119, 6, 0.25);
+  }
+
+  .album-kicker {
+    color: var(--amber-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .album-page h3 { font-size: 19px; margin-bottom: 12px; }
+  .album-page p { font-size: 13px; line-height: 1.45; }
+  .album-page .album-text { color: var(--text-soft); margin-top: 10px; }
+
+  .mini-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 8px 0 10px;
+    border-radius: 10px;
+  }
+  .mini-caption { font-weight: 700; color: var(--graphite); }
+  .mini-signature { margin-top: 10px; color: var(--amber-dark); font-size: 12px; font-weight: 600; }
+
+  .script-list { display: grid; gap: 10px; margin-top: 14px; }
+  .script-line {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 9px;
+    align-items: start;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .script-time { color: var(--amber-dark); font-weight: 800; }
+  .script-note { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--text-soft); }
+
+  .chat-demo { display: grid; gap: 8px; margin-top: 12px; }
+  .chat-bubble {
+    max-width: 92%;
+    padding: 8px 10px;
+    border-radius: 10px 10px 10px 3px;
+    background: rgba(15, 23, 42, 0.07);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .chat-bubble.client {
+    justify-self: end;
+    border-radius: 10px 10px 3px 10px;
+    background: rgba(217, 119, 6, 0.15);
+  }
+  .chat-total { margin-top: 10px; font-weight: 800; color: var(--amber-dark); }
+
+  .cost-compare { display: grid; gap: 10px; margin-top: 14px; }
+  .cost-row { padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .cost-row.accented { border-color: rgba(217, 119, 6, 0.45); background: rgba(217, 119, 6, 0.08); }
+  .cost-row span { display: block; font-size: 12px; color: var(--text-soft); }
+  .cost-row strong { display: block; margin-top: 3px; font-family: 'Manrope', sans-serif; font-size: 20px; }
+  .cost-note { margin-top: 10px; color: var(--text-soft); font-size: 11px !important; }
+
+  .album-number {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    color: var(--text-soft);
+    font-size: 11px;
+  }
+
+  .album-shade,
+  .album-curl {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .album-shade { background: linear-gradient(100deg, rgba(15, 23, 42, 0.42), transparent 72%); }
+  .album-curl { background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.65) 48%, transparent 70%); }
+
+  .album-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .album-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--graphite);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  .album-arrow:hover:not(:disabled) { background: rgba(217, 119, 6, 0.1); border-color: var(--amber); }
+  .album-arrow:active:not(:disabled) { transform: scale(0.96); }
+  .album-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+  .album-arrow svg { width: 20px; height: 20px; }
+  .album-status { min-width: 52px; text-align: center; font-size: 14px; font-weight: 700; }
+  .album-hint { margin-top: 8px; text-align: center; color: var(--text-soft); font-size: 12px; }
+
+  /* ---------- Калькуляторы ---------- */
+  .calculator-section { background: var(--bg); }
+  .calculator-card {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .calc-tabs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 24px; }
+  .calc-tab {
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--graphite);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .calc-tab:hover { border-color: var(--amber); }
+  .calc-tab[aria-selected="true"] { background: var(--graphite); border-color: var(--graphite); color: var(--white); }
+  .calc-panel[hidden] { display: none; }
+
+  .calc-options { display: grid; gap: 12px; border: 0; }
+  .calc-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .calc-option:hover { border-color: var(--amber); background: rgba(217, 119, 6, 0.035); }
+  .calc-option input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--amber); }
+  .calc-option-copy { flex: 1; min-width: 0; }
+  .calc-option-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-weight: 700; }
+  .calc-price { color: var(--amber-dark); white-space: nowrap; }
+  .calc-option p { margin-top: 4px; color: var(--text-soft); font-size: 14px; }
+
+  .calc-summary {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(217, 119, 6, 0.09);
+  }
+  .calc-summary span { display: block; color: var(--text-soft); font-size: 13px; }
+  .calc-summary strong { display: block; margin-top: 3px; font-family: 'Manrope', sans-serif; font-size: 26px; }
+  .calc-panel .btn { margin-top: 20px; }
+  .calc-note { margin-top: 12px; color: var(--text-soft); font-size: 12px; }
+
+  .client-calc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .calc-field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+  .calc-field input,
+  .calc-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--graphite);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+  }
+  .calc-field input:focus,
+  .calc-field select:focus { border-color: var(--amber); }
+  .sashes-field[hidden] { display: none; }
+
+  .estimate {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--graphite);
+    color: var(--white);
+  }
+  .estimate-label { color: rgba(255, 255, 255, 0.78); font-size: 13px; }
+  .estimate-value { display: block; margin: 4px 0; font-family: 'Manrope', sans-serif; font-size: 30px; }
+  .estimate-details { color: var(--white); font-size: 14px; }
+  .calc-error { margin-top: 10px; color: #B42318; font-size: 14px; }
+  .calc-error[hidden] { display: none; }
+
+  /* ---------- Согласие и состояние формы ---------- */
+  .form-card .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 2px 0 18px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .form-card .consent-label input {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    margin: 1px 0 0;
+    flex: 0 0 auto;
+    accent-color: var(--amber);
+  }
+  .consent-label a { color: var(--amber-dark); text-underline-offset: 2px; }
+  .form-status { margin-top: 14px; text-align: center; font-size: 14px; line-height: 1.5; }
+  .form-status[hidden] { display: none; }
+  .form-status a { color: var(--amber-dark); font-weight: 700; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  .form-card input:focus-visible,
+  .form-card select:focus-visible,
+  .form-card textarea:focus-visible {
+    outline: 3px solid rgba(217, 119, 6, 0.55);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    .calculator-card { padding: 36px; }
+    .calc-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .calc-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .client-calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1200px) {
+    .solutions-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
+    .album-shell { justify-self: end; }
+  }
+
+  @media (max-width: 639px) {
+    .album-book { aspect-ratio: 0.76; }
+    .calc-panel .btn { width: 100%; }
+    .solution-copy .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .album-page { transition: none; }
+    .album-curl { display: none; }
+  }
+
   /* ---------- Футер ---------- */
   footer {
     background: #E5E7EB;
@@ -659,41 +1006,221 @@
     </div>
   </section>
 
-  <!-- Кейсы -->
+  <!-- Интерактивные примеры вместо неподтверждённых результатов -->
   <section class="cases" id="cases">
     <div class="container">
-      <h2 class="section-title">Как это работает у <span class="accent">таких же, как вы</span></h2>
-      <p class="section-sub">Четыре ниши, где автоматизация окупается быстрее всего.</p>
-      <div class="grid grid-2 grid-4">
-
-        <div class="case-card">
-          <div class="case-badge">Окна, двери и потолки</div>
-          <h3>Заявки идут, пока вы на монтаже</h3>
-          <p>Регулярные публикации и короткие видео из ваших фото с объектов без съёмок, мгновенный расчёт предварительной сметы и запись на замер в Telegram.</p>
-          <div class="case-result"><span>24/7</span> работает и контент, и приём заявок</div>
+      <div class="solutions-layout">
+        <div class="solution-copy">
+          <h2 class="section-title">Примеры готовых решений <span class="accent">для окон, дверей и потолков</span></h2>
+          <p class="section-sub">Не выдуманные истории успеха, а рабочие примеры. Посмотрите, как ваши фото, цены и ответы специалиста превращаются в понятные инструменты для клиентов.</p>
+          <div class="solution-points">
+            <div class="solution-point">
+              <strong>Из ваших материалов</strong>
+              <p>Фото объектов становятся экспертными постами и сценариями коротких видео.</p>
+            </div>
+            <div class="solution-point">
+              <strong>По вашим правилам и ценам</strong>
+              <p>Консультант отвечает типичные вопросы и считает предварительную смету.</p>
+            </div>
+            <div class="solution-point">
+              <strong>С прозрачной стоимостью</strong>
+              <p>Ниже можно самостоятельно собрать комплект и проверить демонстрационный расчёт.</p>
+            </div>
+          </div>
+          <a class="btn btn-outline" href="#calculator">Попробовать калькулятор</a>
         </div>
 
-        <div class="case-card">
-          <div class="case-badge">Агентства недвижимости</div>
-          <h3>Ни одна заявка не уходит конкуренту</h3>
-          <p>Автоматический приём заявок с объявлений 24/7, подбор объектов по параметрам и передача горячих контактов риелтору.</p>
-          <div class="case-result"><span>+40%</span> заявок доходит до сделки</div>
+        <div class="album-shell">
+          <div class="album-book" id="solution-album" tabindex="0" role="region" aria-label="Мини-альбом примеров. Листайте мышкой, пальцем или стрелками на клавиатуре.">
+            <article class="album-page" aria-label="Страница 1: экспертный пост для Telegram">
+              <div class="album-face">
+                <div class="album-kicker">Telegram · До / После</div>
+                <h3>Экспертный пост из фото</h3>
+                <svg class="mini-illustration" viewBox="0 0 260 104" role="img" aria-label="Два состояния балкона до и после утепления">
+                  <rect width="260" height="104" rx="10" fill="#F4F0E8"/>
+                  <rect x="8" y="8" width="118" height="88" rx="7" fill="#E4E5E3"/>
+                  <rect x="134" y="8" width="118" height="88" rx="7" fill="#F8E8CF"/>
+                  <text x="20" y="25" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0F172A">ДО</text>
+                  <text x="146" y="25" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#B45309">ПОСЛЕ</text>
+                  <rect x="28" y="34" width="78" height="44" fill="#FAFAF9" stroke="#0F172A" stroke-opacity=".35"/>
+                  <path d="M67 34V78M28 56H106" stroke="#0F172A" stroke-opacity=".3"/>
+                  <path d="M20 86H114" stroke="#0F172A" stroke-opacity=".25"/>
+                  <rect x="154" y="34" width="78" height="44" fill="#FFFFFF" stroke="#D97706"/>
+                  <path d="M193 34V78M154 56H232" stroke="#D97706" stroke-opacity=".6"/>
+                  <rect x="151" y="82" width="84" height="5" rx="2" fill="#D97706" fill-opacity=".45"/>
+                  <circle cx="222" cy="84" r="6" fill="#6B7F59"/>
+                  <path d="M222 84V72M222 76L217 72M222 78L227 73" stroke="#42533A" stroke-width="2"/>
+                </svg>
+                <p class="mini-caption">Тёплый балкон вместо склада вещей</p>
+                <p class="album-text">Показываем два фото, объясняем, какой пирог утепления использовали и почему на полу больше не будет холодного мостика.</p>
+                <p class="mini-signature">#утепление #балкон #монтаж</p>
+                <span class="album-number">1 / 4</span>
+                <div class="album-shade"></div>
+                <div class="album-curl"></div>
+              </div>
+            </article>
+
+            <article class="album-page" aria-label="Страница 2: сценарий короткого видео">
+              <div class="album-face">
+                <div class="album-kicker">Shorts · 18 секунд</div>
+                <h3>Дверь с терморазрывом</h3>
+                <p>Задача ролика: просто объяснить, зачем нужен терморазрыв и на что смотреть при выборе.</p>
+                <div class="script-list">
+                  <div class="script-line"><span class="script-time">0-3 с</span><span>Крупный план промёрзшей ручки. «Почему дверь покрывается инеем?»</span></div>
+                  <div class="script-line"><span class="script-time">3-10 с</span><span>Схема разреза. Показываем вставку, которая разделяет холодный и тёплый металл.</span></div>
+                  <div class="script-line"><span class="script-time">10-18 с</span><span>Три критерия выбора и приглашение получить расчёт под свой проём.</span></div>
+                </div>
+                <p class="script-note">Для съёмки нужны только ваши фото двери и короткое видео ручки. Текст для озвучки уже готов.</p>
+                <span class="album-number">2 / 4</span>
+                <div class="album-shade"></div>
+                <div class="album-curl"></div>
+              </div>
+            </article>
+
+            <article class="album-page" aria-label="Страница 3: переписка онлайн-консультанта">
+              <div class="album-face">
+                <div class="album-kicker">Онлайн-консультант · 24/7</div>
+                <h3>Расчёт и запись на замер</h3>
+                <div class="chat-demo">
+                  <div class="chat-bubble client">Сколько стоит окно 120 × 140 см?</div>
+                  <div class="chat-bubble">Сколько створок планируете?</div>
+                  <div class="chat-bubble client">Две. Можно записаться на замер?</div>
+                  <div class="chat-bubble">Да. Предварительная смета уже готова. Выберите удобный день, а замерщик уточнит комплектацию.</div>
+                </div>
+                <p class="chat-total">Ориентир: 29 200 ₽</p>
+                <p class="album-text">Клиент получает расчёт сразу, а вы видите параметры заявки и согласованное время замера.</p>
+                <span class="album-number">3 / 4</span>
+                <div class="album-shade"></div>
+                <div class="album-curl"></div>
+              </div>
+            </article>
+
+            <article class="album-page" aria-label="Страница 4: сравнение затрат">
+              <div class="album-face">
+                <div class="album-kicker">Сравнение затрат</div>
+                <h3>SMM-щик или контент-конвейер</h3>
+                <div class="cost-compare">
+                  <div class="cost-row">
+                    <span>Штатный SMM-щик</span>
+                    <strong>45 000 ₽/мес.</strong>
+                    <span>зарплата до налогов и отпусков</span>
+                  </div>
+                  <div class="cost-row accented">
+                    <span>Контент-конвейер slone-studio</span>
+                    <strong>от 15 000 ₽</strong>
+                    <span>разовый запуск одной системы</span>
+                  </div>
+                </div>
+                <p class="cost-note">Это сравнение моделей затрат, а не обещание одинакового объёма работ. Состав системы и итоговая цена зависят от ваших задач.</p>
+                <span class="album-number">4 / 4</span>
+                <div class="album-shade"></div>
+                <div class="album-curl"></div>
+              </div>
+            </article>
+          </div>
+          <div class="album-controls">
+            <button class="album-arrow" id="album-prev" type="button" aria-label="Предыдущая страница" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg>
+            </button>
+            <span class="album-status" id="album-status" aria-live="polite">1 / 4</span>
+            <button class="album-arrow" id="album-next" type="button" aria-label="Следующая страница">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18L15 12L9 6"/></svg>
+            </button>
+          </div>
+          <p class="album-hint">Потяните страницу или используйте стрелки</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Два интерактивных калькулятора -->
+  <section class="calculator-section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">Соберите свою <span class="accent">систему автоматизации</span></h2>
+      <p class="section-sub">Выберите задачи для бизнеса или попробуйте пример калькулятора, который ваш клиент сможет использовать для предварительной сметы.</p>
+      <div class="calculator-card">
+        <div class="calc-tabs" role="tablist" aria-label="Выбор калькулятора">
+          <button class="calc-tab" id="tab-business" type="button" role="tab" aria-selected="true" aria-controls="panel-business" tabindex="0">Для владельца бизнеса</button>
+          <button class="calc-tab" id="tab-client" type="button" role="tab" aria-selected="false" aria-controls="panel-client" tabindex="-1">Демо для ваших клиентов: окна, двери, потолки</button>
         </div>
 
-        <div class="case-card">
-          <div class="case-badge">Автосервисы и детейлинг</div>
-          <h3>Запись без звонков и бумажек</h3>
-          <p>Запись клиентов на свободное время без звонков, расчёт стоимости услуг и напоминания о визите.</p>
-          <div class="case-result"><span>2 часа</span> в день экономит приёмщик</div>
+        <div class="calc-panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business">
+          <fieldset class="calc-options">
+            <legend class="sr-only">Выберите задачи для автоматизации</legend>
+            <label class="calc-option">
+              <input type="checkbox" name="business-task" value="Автопостинг в Telegram" data-price="15000" data-hours="5" checked>
+              <span class="calc-option-copy">
+                <span class="calc-option-title"><span>Автопостинг в Telegram</span><span class="calc-price">15 000 ₽</span></span>
+                <p>Посты из ваших фото и материалов выходят по согласованному расписанию.</p>
+              </span>
+            </label>
+            <label class="calc-option">
+              <input type="checkbox" name="business-task" value="Короткие видео из фото" data-price="20000" data-hours="6">
+              <span class="calc-option-copy">
+                <span class="calc-option-title"><span>Короткие видео из фото</span><span class="calc-price">20 000 ₽</span></span>
+                <p>Сценарии, монтаж и озвучка коротких роликов без отдельной съёмочной команды.</p>
+              </span>
+            </label>
+            <label class="calc-option">
+              <input type="checkbox" name="business-task" value="Онлайн-консультант 24/7" data-price="25000" data-hours="10">
+              <span class="calc-option-copy">
+                <span class="calc-option-title"><span>Онлайн-консультант 24/7</span><span class="calc-price">25 000 ₽</span></span>
+                <p>Отвечает на типовые вопросы, собирает параметры и передаёт вам готовую заявку.</p>
+              </span>
+            </label>
+          </fieldset>
+          <div class="calc-summary" aria-live="polite">
+            <div><span>Ориентировочная стоимость запуска</span><strong id="business-total">15 000 ₽</strong></div>
+            <div><span>Возможная экономия времени</span><strong id="business-hours">до 5 ч в неделю</strong></div>
+          </div>
+          <a class="btn btn-amber" id="business-cta" href="#form">Обсудить выбранный комплект</a>
+          <p class="calc-note">Цены и часы указаны как ориентир. Точный расчёт зависит от количества публикаций, интеграций и ваших процессов.</p>
         </div>
 
-        <div class="case-card">
-          <div class="case-badge">Студии красоты и локальные услуги</div>
-          <h3>Расписание мастеров без простоев</h3>
-          <p>Круглосуточная запись в удобное окно, ответы на частые вопросы и возврат постоянных клиентов.</p>
-          <div class="case-result"><span>-70%</span> непришедших клиентов</div>
+        <div class="calc-panel" id="panel-client" role="tabpanel" aria-labelledby="tab-client" hidden>
+          <div class="client-calc-grid">
+            <div class="calc-field">
+              <label for="calc-category">Категория</label>
+              <select id="calc-category">
+                <option value="window">Окно</option>
+                <option value="door">Входная дверь</option>
+                <option value="ceiling">Натяжной потолок</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-unit">Единицы измерения</label>
+              <select id="calc-unit">
+                <option value="cm">Сантиметры</option>
+                <option value="mm">Миллиметры</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-width">Ширина</label>
+              <input id="calc-width" type="number" value="120" min="1" max="10000" step="1" inputmode="decimal">
+            </div>
+            <div class="calc-field">
+              <label for="calc-height">Высота</label>
+              <input id="calc-height" type="number" value="140" min="1" max="10000" step="1" inputmode="decimal">
+            </div>
+            <div class="calc-field sashes-field" id="sashes-field">
+              <label for="calc-sashes">Количество створок</label>
+              <select id="calc-sashes">
+                <option value="1">1 створка</option>
+                <option value="2" selected>2 створки</option>
+                <option value="3">3 створки</option>
+                <option value="4">4 створки</option>
+              </select>
+            </div>
+          </div>
+          <div class="estimate" aria-live="polite">
+            <span class="estimate-label">Предварительная смета</span>
+            <strong class="estimate-value" id="client-total">29 200 ₽</strong>
+            <div class="estimate-details" id="client-details">Площадь: 1,68 м² · Створок: 2</div>
+          </div>
+          <p class="calc-error" id="calc-error" role="alert" hidden>Введите ширину и высоту больше нуля.</p>
+          <a class="btn btn-amber" id="client-cta" href="#form">Хочу такой калькулятор для клиентов</a>
+          <p class="calc-note">Это демонстрационные формулы и цены для примера интерфейса. В рабочую версию добавим ваш прайс, опции и правила расчёта.</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -757,13 +1284,13 @@
   <section class="cta-section" id="form">
     <div class="container">
       <h2 class="section-title">Обсудим ваш бизнес?</h2>
-      <p class="section-sub">Оставьте заявку, и в течение дня я напишу вам в Telegram: разберём ваши задачи и посчитаем, сколько времени вернёт автоматизация.</p>
-      <form class="form-card" action="#" method="post">
+      <p class="section-sub">Заполните форму, и я подготовлю текст заявки для Telegram. Разберём ваши задачи и посчитаем, сколько времени может вернуть автоматизация.</p>
+      <form class="form-card" id="lead-form">
         <label for="name">Как вас зовут</label>
-        <input type="text" id="name" name="name" placeholder="Например, Анна" required>
+        <input type="text" id="name" name="name" placeholder="Например, Анна" autocomplete="name" required>
 
         <label for="contact">Telegram или телефон</label>
-        <input type="text" id="contact" name="contact" placeholder="@username или +7 ..." required>
+        <input type="text" id="contact" name="contact" placeholder="@username или +7 ..." autocomplete="tel" required>
 
         <label for="niche">Ваш бизнес</label>
         <select id="niche" name="niche" required>
@@ -776,10 +1303,21 @@
         </select>
 
         <label for="message">Что больше всего отнимает время (необязательно)</label>
-        <textarea id="message" name="message" placeholder="Например: тонна однотипных вопросов в WhatsApp и записи в тетради"></textarea>
+        <textarea id="message" name="message" placeholder="Например: много однотипных вопросов и записи в тетради"></textarea>
 
-        <button class="btn btn-amber" type="submit">Заказать консультацию</button>
-        <p class="form-note">Нажимая кнопку, вы даёте <a href="privacy.html#consent">согласие на обработку персональных данных</a>. Никакого спама, только ответ по делу.</p>
+        <label class="consent-label" for="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>Я даю <a href="privacy.html#consent">согласие на обработку персональных данных</a> и принимаю <a href="privacy.html">политику конфиденциальности</a>.</span>
+        </label>
+
+        <button class="btn btn-amber" type="submit">Подготовить заявку для Telegram</button>
+        <p class="form-note" id="form-note">Я подготовлю текст заявки и по возможности скопирую его. Затем откройте Telegram по ссылке, вставьте текст и отправьте сообщение. Никакого спама.</p>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+        <div class="request-ready" id="request-ready" hidden>
+          <label for="prepared-request">Готовый текст заявки</label>
+          <textarea id="prepared-request" rows="6" readonly></textarea>
+          <a class="btn btn-amber" href="https://t.me/svbaban" target="_blank" rel="noopener">Открыть Telegram</a>
+        </div>
       </form>
     </div>
   </section>
@@ -806,6 +1344,307 @@
     <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="privacy.html#consent">Согласие на обработку персональных данных</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Мини-альбом: адаптация проверенного движка flipbook-demo */
+  var book = document.getElementById('solution-album');
+  if (book) {
+    var pages = Array.prototype.slice.call(book.querySelectorAll('.album-page'));
+    var pageCount = pages.length;
+    var flippedCount = 0;
+    var drag = null;
+    var prevButton = document.getElementById('album-prev');
+    var nextButton = document.getElementById('album-next');
+    var albumStatus = document.getElementById('album-status');
+
+    function layoutAlbum() {
+      pages.forEach(function (page, index) {
+        var flipped = index < flippedCount;
+        page.classList.toggle('is-flipped', flipped);
+        page.style.zIndex = flipped ? index + 1 : pageCount - index;
+        page.setAttribute('aria-hidden', index === flippedCount ? 'false' : 'true');
+      });
+      prevButton.disabled = flippedCount === 0;
+      nextButton.disabled = flippedCount === pageCount - 1;
+      albumStatus.textContent = Math.min(flippedCount + 1, pageCount) + ' / ' + pageCount;
+      book.setAttribute('aria-label', 'Мини-альбом примеров, страница ' + Math.min(flippedCount + 1, pageCount) + ' из ' + pageCount + '. Листайте мышкой, пальцем или стрелками на клавиатуре.');
+    }
+
+    function setPageEffect(page, progress) {
+      var shade = page.querySelector('.album-shade');
+      var curl = page.querySelector('.album-curl');
+      shade.style.opacity = (progress * 0.85).toFixed(3);
+      curl.style.opacity = (Math.sin(progress * Math.PI) * 0.8).toFixed(3);
+    }
+
+    function clearPageEffect(page) {
+      page.querySelector('.album-shade').style.opacity = 0;
+      page.querySelector('.album-curl').style.opacity = 0;
+    }
+
+    function showNextPage() {
+      if (flippedCount >= pageCount - 1 || drag) return;
+      flippedCount += 1;
+      layoutAlbum();
+    }
+
+    function showPreviousPage() {
+      if (flippedCount === 0 || drag) return;
+      flippedCount -= 1;
+      layoutAlbum();
+    }
+
+    book.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      var rect = book.getBoundingClientRect();
+      var rightSide = event.clientX - rect.left > rect.width / 2;
+
+      if (rightSide && flippedCount < pageCount - 1) {
+        drag = { page: pages[flippedCount], forward: true, startX: event.clientX, width: rect.width, moved: false, progress: 0 };
+      } else if (!rightSide && flippedCount > 0) {
+        drag = { page: pages[flippedCount - 1], forward: false, startX: event.clientX, width: rect.width, moved: false, progress: 0 };
+      }
+      if (!drag) return;
+
+      drag.page.classList.add('dragging');
+      drag.page.style.zIndex = pageCount + 2;
+      try { book.setPointerCapture(event.pointerId); } catch (error) {}
+      event.preventDefault();
+    });
+
+    book.addEventListener('pointermove', function (event) {
+      if (!drag) return;
+      var delta = event.clientX - drag.startX;
+      if (Math.abs(delta) > 6) drag.moved = true;
+      drag.progress = drag.forward
+        ? Math.min(1, Math.max(0, -delta / (drag.width * 0.85)))
+        : Math.min(1, Math.max(0, delta / (drag.width * 0.85)));
+      var angle = drag.forward ? -180 * drag.progress : -180 + 180 * drag.progress;
+      drag.page.style.transform = 'rotateY(' + angle + 'deg)';
+      setPageEffect(drag.page, drag.progress);
+    });
+
+    function finishDrag() {
+      if (!drag) return;
+      var currentDrag = drag;
+      drag = null;
+      currentDrag.page.classList.remove('dragging');
+      currentDrag.page.style.transform = '';
+      clearPageEffect(currentDrag.page);
+
+      var complete = currentDrag.moved ? currentDrag.progress > 0.42 : true;
+      if (complete) {
+        if (currentDrag.forward && currentDrag.page === pages[flippedCount]) flippedCount += 1;
+        if (!currentDrag.forward && currentDrag.page === pages[flippedCount - 1]) flippedCount -= 1;
+      }
+      layoutAlbum();
+    }
+
+    book.addEventListener('pointerup', finishDrag);
+    book.addEventListener('pointercancel', finishDrag);
+    book.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') { event.preventDefault(); showNextPage(); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showPreviousPage(); }
+      if (event.key === 'Home') { event.preventDefault(); flippedCount = 0; layoutAlbum(); }
+      if (event.key === 'End') { event.preventDefault(); flippedCount = pageCount - 1; layoutAlbum(); }
+    });
+    prevButton.addEventListener('click', showPreviousPage);
+    nextButton.addEventListener('click', showNextPage);
+    layoutAlbum();
+  }
+
+  /* Переключение калькуляторов */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.calc-tab'));
+  function activateTab(tab, moveFocus) {
+    tabs.forEach(function (item) {
+      var selected = item === tab;
+      item.setAttribute('aria-selected', selected ? 'true' : 'false');
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (moveFocus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { activateTab(tab, false); });
+    tab.addEventListener('keydown', function (event) {
+      var nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
+  });
+
+  var moneyFormatter = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+  var areaFormatter = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var messageField = document.getElementById('message');
+
+  /* Калькулятор для владельца бизнеса */
+  var businessTasks = Array.prototype.slice.call(document.querySelectorAll('input[name="business-task"]'));
+  var businessTotal = document.getElementById('business-total');
+  var businessHours = document.getElementById('business-hours');
+
+  function getBusinessSelection() {
+    var selected = businessTasks.filter(function (input) { return input.checked; });
+    return {
+      selected: selected,
+      price: selected.reduce(function (sum, input) { return sum + Number(input.dataset.price); }, 0),
+      hours: selected.reduce(function (sum, input) { return sum + Number(input.dataset.hours); }, 0)
+    };
+  }
+
+  function updateBusinessCalculator() {
+    var result = getBusinessSelection();
+    businessTotal.textContent = moneyFormatter.format(result.price);
+    businessHours.textContent = result.hours ? 'до ' + result.hours + ' ч в неделю' : '0 ч в неделю';
+  }
+
+  businessTasks.forEach(function (input) { input.addEventListener('change', updateBusinessCalculator); });
+  document.getElementById('business-cta').addEventListener('click', function () {
+    var result = getBusinessSelection();
+    messageField.value = result.selected.length
+      ? 'Хочу обсудить комплект: ' + result.selected.map(function (input) { return input.value; }).join(', ') + '. Ориентир по запуску: ' + moneyFormatter.format(result.price) + '.'
+      : 'Хочу подобрать задачи для автоматизации моего бизнеса.';
+  });
+  updateBusinessCalculator();
+
+  /* Демонстрационный калькулятор для строительной ниши */
+  var categoryField = document.getElementById('calc-category');
+  var unitField = document.getElementById('calc-unit');
+  var widthField = document.getElementById('calc-width');
+  var heightField = document.getElementById('calc-height');
+  var sashesField = document.getElementById('calc-sashes');
+  var sashesGroup = document.getElementById('sashes-field');
+  var clientTotal = document.getElementById('client-total');
+  var clientDetails = document.getElementById('client-details');
+  var calcError = document.getElementById('calc-error');
+  var categoryNames = { window: 'Окно', door: 'Входная дверь', ceiling: 'Натяжной потолок' };
+  var categoryDefaults = {
+    window: { width: 120, height: 140 },
+    door: { width: 90, height: 200 },
+    ceiling: { width: 300, height: 250 }
+  };
+
+  function calculateClientEstimate() {
+    var width = Number(widthField.value);
+    var height = Number(heightField.value);
+    var valid = Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0;
+    calcError.hidden = valid;
+    if (!valid) {
+      clientTotal.textContent = 'Введите размеры';
+      clientDetails.textContent = 'Ширина и высота должны быть больше нуля.';
+      return null;
+    }
+
+    var divisor = unitField.value === 'mm' ? 1000 : 100;
+    var widthM = width / divisor;
+    var heightM = height / divisor;
+    var area = widthM * heightM;
+    var sashes = Number(sashesField.value);
+    var category = categoryField.value;
+    var price = 0;
+
+    if (category === 'window') price = Math.max(18000, area * 12000 + sashes * 4500);
+    if (category === 'door') price = 42000 + Math.max(0, area - 2) * 5000;
+    if (category === 'ceiling') price = Math.max(8000, area * 4500);
+    price = Math.round(price / 100) * 100;
+
+    clientTotal.textContent = moneyFormatter.format(price);
+    clientDetails.textContent = 'Площадь: ' + areaFormatter.format(area) + ' м²' + (category === 'window' ? ' · Створок: ' + sashes : ' · ' + categoryNames[category]);
+    return { category: categoryNames[category], width: width, height: height, unit: unitField.value, area: area, price: price };
+  }
+
+  categoryField.addEventListener('change', function () {
+    var defaults = categoryDefaults[categoryField.value];
+    var multiplier = unitField.value === 'mm' ? 10 : 1;
+    widthField.value = defaults.width * multiplier;
+    heightField.value = defaults.height * multiplier;
+    sashesGroup.hidden = categoryField.value !== 'window';
+    sashesField.disabled = categoryField.value !== 'window';
+    calculateClientEstimate();
+  });
+
+  unitField.addEventListener('change', function () {
+    var multiplier = unitField.value === 'mm' ? 10 : 0.1;
+    widthField.value = Math.round(Number(widthField.value) * multiplier * 10) / 10;
+    heightField.value = Math.round(Number(heightField.value) * multiplier * 10) / 10;
+    var step = unitField.value === 'mm' ? '10' : '1';
+    widthField.step = step;
+    heightField.step = step;
+    calculateClientEstimate();
+  });
+
+  widthField.addEventListener('input', calculateClientEstimate);
+  heightField.addEventListener('input', calculateClientEstimate);
+  sashesField.addEventListener('change', calculateClientEstimate);
+  document.getElementById('client-cta').addEventListener('click', function () {
+    var result = calculateClientEstimate();
+    messageField.value = result
+      ? 'Хочу такой калькулятор для моих клиентов. Пример: ' + result.category + ', ' + result.width + ' × ' + result.height + ' ' + result.unit + ', расчёт ' + moneyFormatter.format(result.price) + '.'
+      : 'Хочу такой калькулятор для моих клиентов.';
+  });
+  calculateClientEstimate();
+
+  /* Форма: копируем заявку и открываем реальный чат, не имитируем отправку */
+  var leadForm = document.getElementById('lead-form');
+  var formStatus = document.getElementById('form-status');
+
+  async function copyRequest(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (error) {}
+
+    var helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.left = '-9999px';
+    document.body.appendChild(helper);
+    helper.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (error) {}
+    document.body.removeChild(helper);
+    return copied;
+  }
+
+  leadForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!leadForm.checkValidity()) {
+      leadForm.reportValidity();
+      return;
+    }
+
+    var niche = document.getElementById('niche');
+    var requestText = 'Здравствуйте! Хочу консультацию SloneStudio.\n\n' +
+      'Имя: ' + document.getElementById('name').value.trim() + '\n' +
+      'Контакт: ' + document.getElementById('contact').value.trim() + '\n' +
+      'Бизнес: ' + niche.options[niche.selectedIndex].text + '\n' +
+      'Задача: ' + (messageField.value.trim() || 'Не указана');
+
+    var preparedRequest = document.getElementById('prepared-request');
+    var requestReady = document.getElementById('request-ready');
+    preparedRequest.value = requestText;
+    requestReady.hidden = false;
+    formStatus.hidden = false;
+    formStatus.textContent = 'Копирую текст заявки...';
+    var copied = await copyRequest(requestText);
+    formStatus.textContent = copied
+      ? 'Текст заявки скопирован. Нажмите «Открыть Telegram», вставьте текст в чат и отправьте.'
+      : 'Автоматически скопировать не удалось. Выделите готовый текст ниже, скопируйте его и нажмите «Открыть Telegram».';
+  });
+})();
+</script>
 
 </body>
 </html>
