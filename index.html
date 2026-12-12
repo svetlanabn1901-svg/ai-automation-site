@@ -702,7 +702,6 @@
   .work-link-telegram:hover {
     background: #92400E;
     box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
-    transform: translateY(-2px);
   }
   .work-link-youtube {
     background: var(--white);
@@ -714,9 +713,8 @@
     background: #FDF2E3;
     border-color: var(--amber);
     box-shadow: 0 10px 24px rgba(217, 119, 6, 0.18);
-    transform: translateY(-2px);
   }
-  .work-link:active { transform: translateY(0); }
+  .work-link:active { transform: scale(0.98); }
   .work-link:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; }
 
   @media (min-width: 768px) {
@@ -1271,14 +1269,14 @@
           <p class="work-links-text">Посты, короткие видео и мультик уже опубликованы на рабочих площадках SloneStudio.</p>
         </div>
         <div class="work-links-grid">
-          <a class="work-link work-link-telegram" href="https://t.me/SloneStudio_demo" target="_blank" rel="noopener noreferrer" aria-label="Демо-канал в Telegram (примеры постов), открыть в новой вкладке">
+          <a class="btn work-link work-link-telegram" href="https://t.me/SloneStudio_demo" target="_blank" rel="noopener noreferrer" aria-label="Демо-канал в Telegram (примеры постов), открыть в новой вкладке">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21.5 3.5 3.8 10.2c-1.2.5-1.2 1.1-.2 1.4l4.5 1.4 1.7 5.2c.2.6.4.8.9.8.5 0 .7-.2 1.1-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.8l2.9-13.8c.3-1.2-.5-1.8-1.4-1.3Z"/>
               <path d="m8.1 13 10.4-6.5-5.8 7.1-.3 3.1"/>
             </svg>
             <span>Демо-канал в Telegram (примеры постов)</span>
           </a>
-          <a class="work-link work-link-youtube" href="https://www.youtube.com/channel/UCan-xoVPX8Uc8MvSM-8lCxw" target="_blank" rel="noopener noreferrer" aria-label="Примеры видео на YouTube (Shorts и мультик), открыть в новой вкладке">
+          <a class="btn work-link work-link-youtube" href="https://www.youtube.com/channel/UCan-xoVPX8Uc8MvSM-8lCxw" target="_blank" rel="noopener noreferrer" aria-label="Примеры видео на YouTube (Shorts и мультик), открыть в новой вкладке">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2.5" y="5" width="19" height="14" rx="4"/>
               <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/>
