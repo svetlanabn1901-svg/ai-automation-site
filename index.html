@@ -661,6 +661,74 @@
   .album-status { min-width: 52px; text-align: center; font-size: 14px; font-weight: 700; }
   .album-hint { margin-top: 8px; text-align: center; color: var(--text-soft); font-size: 12px; }
 
+  /* ---------- Рабочие площадки с примерами ---------- */
+  .work-links {
+    margin-top: 36px;
+    padding: 24px 20px;
+    border: 1px solid rgba(217, 119, 6, 0.32);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(420px 180px at 100% 0%, rgba(217, 119, 6, 0.22), transparent 72%),
+      var(--graphite);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+  }
+  .work-links-header { max-width: 660px; margin-bottom: 20px; }
+  .work-links-title { margin-bottom: 8px; color: var(--white); font-size: 22px; }
+  .work-links-text { color: rgba(255, 255, 255, 0.78); font-size: 15px; }
+  .work-links-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .work-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 15px 18px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  .work-link svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  .work-link-telegram {
+    background: var(--amber-dark);
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.22);
+  }
+  .work-link-telegram:hover {
+    background: #92400E;
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.28);
+    transform: translateY(-2px);
+  }
+  .work-link-youtube {
+    background: var(--white);
+    color: var(--graphite);
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+  .work-link-youtube svg { color: var(--amber-dark); }
+  .work-link-youtube:hover {
+    background: #FDF2E3;
+    border-color: var(--amber);
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.18);
+    transform: translateY(-2px);
+  }
+  .work-link:active { transform: translateY(0); }
+  .work-link:focus-visible { outline: 3px solid #FBBF24; outline-offset: 3px; }
+
+  @media (min-width: 768px) {
+    .work-links { padding: 28px; }
+    .work-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-link { transition: none; }
+    .work-link:hover { transform: none; }
+  }
+
   /* ---------- Калькуляторы ---------- */
   .calculator-section { background: var(--bg); }
   .calculator-card {
@@ -1194,6 +1262,29 @@
             </button>
           </div>
           <p class="album-hint">Потяните страницу или используйте стрелки</p>
+        </div>
+      </div>
+
+      <div class="work-links" aria-labelledby="work-links-title">
+        <div class="work-links-header">
+          <h3 class="work-links-title" id="work-links-title">Посмотрите живые примеры</h3>
+          <p class="work-links-text">Посты, короткие видео и мультик уже опубликованы на рабочих площадках SloneStudio.</p>
+        </div>
+        <div class="work-links-grid">
+          <a class="work-link work-link-telegram" href="https://t.me/SloneStudio_demo" target="_blank" rel="noopener noreferrer" aria-label="Демо-канал в Telegram (примеры постов), открыть в новой вкладке">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.5 3.5 3.8 10.2c-1.2.5-1.2 1.1-.2 1.4l4.5 1.4 1.7 5.2c.2.6.4.8.9.8.5 0 .7-.2 1.1-.5l2.1-2 4.4 3.2c.8.4 1.4.2 1.6-.8l2.9-13.8c.3-1.2-.5-1.8-1.4-1.3Z"/>
+              <path d="m8.1 13 10.4-6.5-5.8 7.1-.3 3.1"/>
+            </svg>
+            <span>Демо-канал в Telegram (примеры постов)</span>
+          </a>
+          <a class="work-link work-link-youtube" href="https://www.youtube.com/channel/UCan-xoVPX8Uc8MvSM-8lCxw" target="_blank" rel="noopener noreferrer" aria-label="Примеры видео на YouTube (Shorts и мультик), открыть в новой вкладке">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5" width="19" height="14" rx="4"/>
+              <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Примеры видео на YouTube (Shorts и мультик)</span>
+          </a>
         </div>
       </div>
     </div>
